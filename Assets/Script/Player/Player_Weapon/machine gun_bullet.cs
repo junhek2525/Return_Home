@@ -13,7 +13,11 @@ public class machinegun_bullet : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
-    public void Initialize(float dmg, float spd, float time, Vector2 direction)
+    public void Initialize(
+        float dmg,
+        float spd,
+        float time,
+        Vector2 direction)
     {
         damage = dmg;
         speed = spd;
@@ -28,9 +32,13 @@ public class machinegun_bullet : MonoBehaviour
     {
         if (other.CompareTag("Enemy"))
         {
-            // damage를 이용해 적에게 데미지 적용
             enemy_AI enemy = other.GetComponent<enemy_AI>();
-            enemy.TakeDamage(damage);
+
+            if (enemy != null)
+            {
+                enemy.TakeDamage(damage);
+            }
+
             Destroy(gameObject);
         }
     }

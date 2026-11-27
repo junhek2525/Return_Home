@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c899b1e481540ad428bb62a6b93058ad, type: 3}
+  m_Name: machine gun
+  m_EditorClassIdentifier: Assembly-CSharp::MachinegunAction
+  bulletPrefab: {fileID: 3550028785730627920, guid: 17c95c2420f226b43980cb59f9b0a219, type: 3}
+  bulletSpeed: 10
+  bulletLifeTime: 0.5

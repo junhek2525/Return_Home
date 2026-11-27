@@ -8,7 +8,8 @@ public class Player_contllor : MonoBehaviour
     [Header("Player Stats")]
     [SerializeField] public float Speed = 5f;
     [SerializeField] public float jumpPower = 10f;
-    [SerializeField] public float Health = 100f;
+    [SerializeField] public float MaxHealth = 100f;
+    [SerializeField] public float Health;
     [SerializeField] public float Attack = 10;
     [SerializeField] public float Defense = 10;
 
@@ -16,14 +17,11 @@ public class Player_contllor : MonoBehaviour
 
 
 
-    public Vector2 attacksize = new Vector2(0.9f, 0.9f);
-    public float attackDistance = 0.8f;
-
-    public LayerMask enemyLayer;
+    
     public LayerMask layerMask;
 
     public Transform groundpos;
-    public Transform attackpos;
+    
     public float groundCheckRadius = 0.2f;
 
     private Rigidbody2D rb;
@@ -36,7 +34,9 @@ public class Player_contllor : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        SetAttackPosition();
+        Health = MaxHealth;
+
+
     }
 
     void Update()
@@ -68,7 +68,7 @@ public class Player_contllor : MonoBehaviour
             if (Current_direction != direction.L)
             {
                 Current_direction = direction.L;
-                SetAttackPosition();
+                
             }
         }
 
@@ -77,43 +77,19 @@ public class Player_contllor : MonoBehaviour
             if (Current_direction != direction.R)
             {
                 Current_direction = direction.R;
-                SetAttackPosition();
+               
             }
         }
 
         if (Input.GetKeyDown(KeyCode.Space) && !Jumping)
             Jump();
 
-        if (Input.GetKeyDown(KeyCode.E))
-            Attacking();
+        //if (Input.GetKeyDown(KeyCode.E))
+        //    Attacking();
     }
 
     // 공격 위치 계산
-    void SetAttackPosition()
-    {
-        float dir = Current_direction == direction.L ? -1f : 1f;
-
-        attackpos.localPosition = new Vector3(
-            dir * attackDistance,
-            0f,
-            0f
-        );
-    }
-
-    void Attacking()
-    {
-        Collider2D[] hitEnemies = Physics2D.OverlapBoxAll(
-            attackpos.position,
-            attacksize,
-            0f,
-            enemyLayer
-        );
-
-        foreach (Collider2D enemy in hitEnemies)
-        {
-            Debug.Log("적 공격 성공!");
-        }
-    }
+    
     public void Damageing(float damage)
     {
         Health -= damage;
@@ -146,11 +122,7 @@ public class Player_contllor : MonoBehaviour
         }
 
         // 공격 범위
-        if (attackpos != null)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireCube(attackpos.position, attacksize);
-        }
+        
 
     }
 }
