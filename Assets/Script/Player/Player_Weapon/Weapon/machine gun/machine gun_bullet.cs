@@ -6,6 +6,8 @@ public class machinegun_bullet : MonoBehaviour
     private float speed;
     private float lifeTime;
 
+    
+
     private Rigidbody2D rb;
 
     void Awake()

@@ -48,7 +48,7 @@ public class knife : MonoBehaviour
         {
             Debug.Log("적 공격 성공!");
         }
-
+        //근접공격,근접공격(밀치기)
     }
     private void OnDrawGizmos()
     {

@@ -8,6 +8,9 @@ public class SkillController : MonoBehaviour
 
     private void Awake()
     {
+        if (skills == null)
+            skills = new SkillDefinition[2];
+
         cooldownTimers = new float[skills.Length];
     }
 
@@ -16,8 +19,21 @@ public class SkillController : MonoBehaviour
         for (int i = 0; i < cooldownTimers.Length; i++)
         {
             cooldownTimers[i] =
-                Mathf.Max(0, cooldownTimers[i] - Time.deltaTime);
+                Mathf.Max(0f, cooldownTimers[i] - Time.deltaTime);
         }
+    }
+
+    public void SetSkills(SkillDefinition[] newSkills)
+    {
+        if (newSkills == null || newSkills.Length != 2)
+        {
+            Debug.LogWarning("무기는 반드시 스킬 2개가 필요합니다.");
+            return;
+        }
+
+        skills = (SkillDefinition[])newSkills.Clone();
+
+        cooldownTimers = new float[skills.Length];
     }
 
     public bool UseSkill(int index, Vector2 direction)
@@ -27,7 +43,10 @@ public class SkillController : MonoBehaviour
 
         SkillDefinition skill = skills[index];
 
-        if (skill == null || cooldownTimers[index] > 0)
+        if (skill == null || cooldownTimers[index] > 0f)
+            return false;
+
+        if (skill.actions == null)
             return false;
 
         SkillContext context = new SkillContext(
@@ -43,7 +62,7 @@ public class SkillController : MonoBehaviour
                 action.Execute(context);
         }
 
-        cooldownTimers[index] = skill.cooldown;
+        cooldownTimers[index] = Mathf.Max(0f, skill.cooldown);
 
         return true;
     }
