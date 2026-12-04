@@ -1,21 +1,29 @@
+
 using UnityEngine;
 
-public class SkillController : MonoBehaviour
+public class WeaponBase : MonoBehaviour
 {
-    [SerializeField] private SkillDefinition[] skills;
+    [Header("Weapon Skills")]
+    [SerializeField] private SkillDefinition[] skills = new SkillDefinition[2];
 
     private float[] cooldownTimers;
+    private Transform owner;
 
-    private void Awake()
+    protected virtual void Awake()
     {
-        if (skills == null)
-            skills = new SkillDefinition[2];
+        cooldownTimers = new float[2];
+    }
 
-        cooldownTimers = new float[skills.Length];
+    public void Initialize(Transform player)
+    {
+        owner = player;
     }
 
     private void Update()
     {
+        if (cooldownTimers == null)
+            return;
+
         for (int i = 0; i < cooldownTimers.Length; i++)
         {
             cooldownTimers[i] =
@@ -23,21 +31,11 @@ public class SkillController : MonoBehaviour
         }
     }
 
-    public void SetSkills(SkillDefinition[] newSkills)
-    {
-        if (newSkills == null || newSkills.Length != 2)
-        {
-            Debug.LogWarning("무기는 반드시 스킬 2개가 필요합니다.");
-            return;
-        }
-
-        skills = (SkillDefinition[])newSkills.Clone();
-
-        cooldownTimers = new float[skills.Length];
-    }
-
     public bool UseSkill(int index, Vector2 direction)
     {
+        if (owner == null)
+            return false;
+
         if (index < 0 || index >= skills.Length)
             return false;
 
@@ -46,12 +44,15 @@ public class SkillController : MonoBehaviour
         if (skill == null || cooldownTimers[index] > 0f)
             return false;
 
-        if (skill.actions == null)
+        if (skill.actions == null || skill.actions.Length == 0)
+            return false;
+
+        if (direction.sqrMagnitude < 0.001f)
             return false;
 
         SkillContext context = new SkillContext(
-            gameObject,
-            transform.position,
+            owner.gameObject,
+            owner.position,
             direction,
             skill
         );

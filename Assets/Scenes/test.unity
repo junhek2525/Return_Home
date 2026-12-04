@@ -550,7 +550,8 @@ Transform:
   m_LocalPosition: {x: 5.51, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 527605389}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &508141787
@@ -578,8 +579,8 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 0
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!114 &508141788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -593,11 +594,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::enemy_AI
   stats: {fileID: 11400000, guid: 6dd07a0b3887172408bd9f875b947bda, type: 2}
-  attacksize: {x: 1, y: 1}
+  currentState: 0
+  detectRange: 8
+  attackRange: 1.2
+  patrolDistance: 3
+  groundCheck: {fileID: 527605389}
+  groundCheckDistance: 0.5
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
-  currentState: 0
+    m_Bits: 256
+  attacksize: {x: 1, y: 1}
   skilling: 0
 --- !u!1 &514703270
 GameObject:
@@ -633,9 +639,40 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -292, y: 219}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &527605388
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 527605389}
+  m_Layer: 7
+  m_Name: groundcheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 7422848464349959988, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &527605389
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527605388}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 508141786}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &875627728
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,7 +698,7 @@ Transform:
   m_GameObject: {fileID: 875627728}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 1.64, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -855,7 +892,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -460, y: 220}
-  m_SizeDelta: {x: 160, y: 35}
+  m_SizeDelta: {x: 300, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1305045812
 MonoBehaviour:
@@ -1168,7 +1205,9 @@ GameObject:
   - component: {fileID: 1555879496}
   - component: {fileID: 1555879495}
   - component: {fileID: 1555879497}
-  - component: {fileID: 1555879498}
+  - component: {fileID: 1555879502}
+  - component: {fileID: 1555879501}
+  - component: {fileID: 1555879500}
   - component: {fileID: 1555879499}
   - component: {fileID: 1555879494}
   - component: {fileID: 1555879493}
@@ -1340,7 +1379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_contllor
   Speed: 5
-  jumpPower: 10
+  jumpPower: 11
   MaxHealth: 100
   Health: 1000
   Attack: 10
@@ -1351,21 +1390,6 @@ MonoBehaviour:
   groundpos: {fileID: 1684392341}
   groundCheckRadius: 0.2
   Current_direction: 0
---- !u!114 &1555879498
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1555879492}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9d50a499272a7147bd9f6e27d2c403e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillController
-  skills:
-  - {fileID: 11400000, guid: a7968ebbeb5d26247927795b614592a9, type: 2}
-  - {fileID: 0}
 --- !u!114 &1555879499
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1378,6 +1402,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10143b820a635f04ea241af14892ae0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillInput
+--- !u!114 &1555879500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1555879492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9d50a499272a7147bd9f6e27d2c403e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponBase
+  skills:
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!114 &1555879501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1555879492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c03abdb373863f44c9784836254df767, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponController
+  startingWeaponPrefab: {fileID: 8685099741058008051, guid: 2854087538e761b4798aa30d7a360364, type: 3}
+  weaponHolder: {fileID: 0}
+--- !u!114 &1555879502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1555879492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2507b6bcf626f814b82b3f2f80100dfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackRangeVisualizer
+  attackSize: {x: 0.9, y: 0.9}
+  attackDistance: 0.8
+  heightOffset: 0
 --- !u!1 &1589490219
 GameObject:
   m_ObjectHideFlags: 0
@@ -1414,7 +1482,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -460, y: 220}
-  m_SizeDelta: {x: 160, y: 35}
+  m_SizeDelta: {x: 300, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1589490221
 MonoBehaviour:

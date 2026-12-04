@@ -9,15 +9,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf8ebbe895a5dd45af81109155c5cbd, type: 3}
-  m_Name: Knife
-  m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition
-  skillId: 
-  skillName: 
+  m_Script: {fileID: 11500000, guid: 2e1dbf765c971b64c9c507cb9a20d549, type: 3}
+  m_Name: machine gun_wp
+  m_EditorClassIdentifier: Assembly-CSharp::SkillDefinition_Bulletshaped
+  skillId: WP_machinegun
+  skillName: machine_gun
   icon: {fileID: 0}
   description: 
   cooldown: 1
   manaCost: 0
   damage: 10
+  cooltime: 3
+  Bullet: 15
   actions:
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 2443a209833fe1d4792a8cf27889def7, type: 2}

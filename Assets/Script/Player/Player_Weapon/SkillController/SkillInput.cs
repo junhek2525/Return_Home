@@ -1,19 +1,20 @@
+
 using UnityEngine;
 
 public class SkillInput : MonoBehaviour
 {
-    private SkillController skillController;
+    private WeaponController weaponController;
     private Player_contllor playerController;
 
     private void Awake()
     {
-        skillController = GetComponent<SkillController>();
+        weaponController = GetComponent<WeaponController>();
         playerController = GetComponent<Player_contllor>();
     }
 
     private void Update()
     {
-        if (skillController == null || playerController == null)
+        if (weaponController == null || playerController == null)
             return;
 
         Vector2 direction = new Vector2(
@@ -24,12 +25,13 @@ public class SkillInput : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
-            skillController.UseSkill(0, direction);
+            weaponController.UseSkill(0, direction);
+            
         }
 
         if (Input.GetMouseButtonDown(1))
         {
-            skillController.UseSkill(1, direction);
+            weaponController.UseSkill(1, direction);
         }
     }
 }
