@@ -37,6 +37,16 @@ public class enemy_AI : MonoBehaviour, IDamageable
 
     public bool skilling = false;
 
+    
+    void Awake()
+    {
+        // 태그로 플레이어 찾기
+        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+        if (playerObj != null)
+        {
+            player = playerObj.transform;
+        }
+    }
     void Start()
     {
         if (stats != null)
@@ -54,12 +64,8 @@ public class enemy_AI : MonoBehaviour, IDamageable
 
         startPosition = transform.position;
 
-        // 태그로 플레이어 찾기
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
-        {
-            player = playerObj.transform;
-        }
+        
+        
     }
 
     void Update()
@@ -95,12 +101,12 @@ public class enemy_AI : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
-        if (health <= 0f) Die();
+        
 
         health -= damage;
         Debug.Log("현체력" + health);
 
-        
+        if (health <= 0f) Die();
     }
 
     void HandleContactDamage()

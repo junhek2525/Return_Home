@@ -10,9 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 28cdf885255a61645822aff5f37c6342, type: 3}
-  m_Name: enemy_stat
+  m_Name: Defender
   m_EditorClassIdentifier: Assembly-CSharp::enemy_stat
   Health: 100
-  attack: 10
-  defense: 10
-  speed: 1
+  Attack: 5
+  collisioning_delay: 3
+  Attack_Speed: 1
+  Defense: 30
+  speed: 1.5
