@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class health_bar : MonoBehaviour
 {
-    public Player_contllor player_Contllor;
+    public Player_Stat Player_Stat;
     public Image healthber;
 
     public float maxHealth;
@@ -21,12 +21,12 @@ public class health_bar : MonoBehaviour
 
         currentHealth = maxHealth;
 
-        maxHealth = player_Contllor.MaxHealth;
+        maxHealth = Player_Stat.MaxHealth;
         currentHealth = maxHealth;
     }
     void Update()
     {
-        currentHealth = player_Contllor.Health;
+        currentHealth = Player_Stat.Health;
         float targetfillamount = currentHealth / maxHealth;
         healthber.fillAmount = targetfillamount;
     }
